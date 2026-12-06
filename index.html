@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0e7490">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;800&display=swap" rel="stylesheet">
+<title>RestoKit — نظام المطعم</title>
+<style>
+:root{--bg:#eceff1;--card:#fff;--tx:#12212a;--mu:#5d6b73;--pr:#0e7490;--on:#fff;--ok:#15803d;--wa:#b45309;--er:#b91c1c;--bd:#d5dce0}
+@media(prefers-color-scheme:dark){:root{--bg:#0e1a20;--card:#16262e;--tx:#e8f0f3;--mu:#8fa3ad;--pr:#38bdf8;--on:#04202c;--ok:#4ade80;--wa:#fbbf24;--er:#f87171;--bd:#26404b}}
+*{box-sizing:border-box}
+body{margin:0;font-family:Tajawal,system-ui,"Segoe UI",Tahoma,sans-serif;background:var(--bg);color:var(--tx);padding-bottom:84px}
+#app{max-width:640px;margin:auto;padding:max(12px,env(safe-area-inset-top)) 14px 0}
+h2{margin:10px 0;font-size:24px;font-weight:800}h3{margin:6px 0 10px}
+.c{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px;margin:8px 0}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0}.cen{justify-content:center}.sp{flex:1}.tc{text-align:center}
+.b,.s{border:0;border-radius:10px;padding:12px 16px;font:inherit;font-weight:700;background:var(--pr);color:var(--on);cursor:pointer}
+.b.o{background:transparent;color:var(--pr);border:1px solid var(--pr)}
+.s{background:var(--bd);color:var(--tx);padding:8px 14px}
+button:disabled{opacity:.35;cursor:default}
+input,select,textarea{width:100%;padding:10px;border-radius:10px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font:inherit}
+label{display:block;margin:8px 0;font-size:14px}
+small{font-size:13px}.mu{color:var(--mu)}.er{color:var(--er)}.wa{color:var(--wa)}.ok{color:var(--ok)}
+.t{padding:2px 10px;border-radius:99px;background:var(--bd);font-size:14px;font-weight:700}
+.t.wa{color:var(--wa)}.t.er{color:var(--er)}
+.al{border-inline-start:5px solid var(--wa)}.al.er{border-color:var(--er)}.dn{opacity:.5}
+nav{position:fixed;bottom:0;inset-inline:0;display:flex;background:var(--card);border-top:1px solid var(--bd);padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;position:relative;border:0;background:none;color:var(--mu);font-size:22px;padding:8px 0;display:flex;flex-direction:column;align-items:center;font-family:inherit}
+nav button small{font-size:12px}nav button.on{color:var(--pr);font-weight:800}
+nav em{position:absolute;top:2px;inset-inline-end:20%;background:var(--er);color:#fff;font-size:11px;border-radius:99px;padding:0 6px;font-style:normal}
+#modal{position:fixed;inset:0;background:#000a;display:none;align-items:flex-end;z-index:9}#modal.on{display:flex}
+.sheet{background:var(--bg);width:100%;max-width:640px;margin:auto;border-radius:18px 18px 0 0;padding:16px;max-height:92vh;overflow:auto;animation:up .25s}
+@keyframes up{from{transform:translateY(24px);opacity:0}}
+#toast{position:fixed;top:14px;inset-inline:14px;margin:auto;max-width:360px;background:var(--tx);color:var(--bg);padding:10px 14px;border-radius:10px;text-align:center;display:none;z-index:20}
+.qr{background:#fff;padding:8px;border-radius:10px;width:220px;margin:8px auto}.qr svg{width:100%;height:auto;display:block}
+video{width:100%;border-radius:12px;margin-bottom:8px}
+.sos{display:block;text-align:center;background:#b91c1c;color:#fff;font-size:24px;font-weight:800;padding:30px 10px;border-radius:16px;text-decoration:none;animation:pulse 1.8s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 #b91c1c88}70%{box-shadow:0 0 0 18px #b91c1c00}100%{box-shadow:0 0 0 0 #b91c1c00}}
+.dots{display:flex;gap:6px;justify-content:center;margin:6px 0}.dots i{width:10px;height:10px;border-radius:50%;background:var(--bd);transition:.3s}.dots .dn{background:var(--ok);opacity:1}.dots .cu{background:var(--pr);transform:scale(1.4)}
+.big{font-size:88px;text-align:center;animation:pop .6s,bob 1.6s .6s infinite ease-in-out}
+@keyframes pop{0%{transform:scale(.3) rotate(-25deg);opacity:0}60%{transform:scale(1.2)}100%{transform:none;opacity:1}}
+@keyframes bob{50%{transform:translateY(-10px) rotate(4deg)}}
+.sl{text-align:center;font-size:22px;animation:up .5s}
+.pb{height:8px;border-radius:9px;background:var(--bd);overflow:hidden;margin:12px 0}.pb i{display:block;height:100%;width:0;background:var(--pr);animation:fill 6s linear forwards}
+@keyframes fill{to{width:100%}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important}}
+#pr{display:none}
+@media print{body>*:not(#pr){display:none!important}body{background:#fff}#pr{display:grid;grid-template-columns:repeat(3,1fr);gap:6mm}.lb{border:1px dashed #000;padding:4mm;text-align:center;color:#000;break-inside:avoid}.lb svg{width:100%;height:auto}}
+</style>
+</head>
+<body>
+<div id="app"></div><nav id="nav"></nav><div id="modal" onclick="if(event.target===this)cm()"></div><div id="toast"></div><div id="pr"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jsQR/1.4.0/jsQR.min.js"></script>
+<script>
+const $=s=>document.querySelector(s),K='restokit.v1',U={kg:'كغ',g:'غ',L:'ل',pc:'قطعة'};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Math.random().toString(36).slice(2,8),fmt=n=>+(+n).toFixed(2);
+const day=n=>{const d=new Date();d.setDate(d.getDate()+n);return d.toISOString().slice(0,10)};
+const left=e=>e?Math.ceil((new Date(e+'T00:00:00')-new Date().setHours(0,0,0,0))/864e5):999;
+const when=t=>new Date(t).toLocaleString('ar-TN',{dateStyle:'short',timeStyle:'short'});
+let D,tab='stock',S=null,P={};
+try{D=JSON.parse(localStorage.getItem(K))}catch(e){}
+D=D||{user:'',phone:'',
+ing:[{id:'i1',n:'دقيق',u:'kg',q:25,m:10,e:day(120)},{id:'i2',n:'طماطم',u:'kg',q:4,m:5,e:day(2)},{id:'i3',n:'جبن موزاريلا',u:'kg',q:6,m:2,e:day(9)},{id:'i4',n:'زيت زيتون',u:'L',q:8,m:3,e:day(200)}],
+rec:[{id:'r1',n:'بيتزا مارغريتا',p:4,it:[{i:'i1',q:.5},{i:'i2',q:.4},{i:'i3',q:.3},{i:'i4',q:.05}],st:[{t:'اخلط الدقيق مع الماء والملح واعجن',m:10},{t:'اترك العجين يرتاح',m:60},{t:'افرد العجين وضع صلصة الطماطم',m:5},{t:'أضف الجبن',m:2},{t:'ادخل الفرن على 250 درجة',m:8},{t:'قدّم ساخنة',m:0}]}],
+log:[],tk:[]};
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(D))}catch(e){}};
+const ing=id=>D.ing.find(x=>x.id==id),rec=id=>D.rec.find(x=>x.id==id);
+const qr=t=>{if(!window.qrcode)return'<small>QR غير متاح بدون إنترنت أول مرة</small>';const q=qrcode(0,'M');q.addData(t);q.make();return q.createSvgTag(4,2)};
+function T(m){const e=$('#toast');e.textContent=m;e.style.display='block';clearTimeout(T.h);T.h=setTimeout(()=>e.style.display='none',2500)}
+function M(h){$('#modal').innerHTML='<div class=sheet>'+h+'</div>';$('#modal').classList.add('on')}
+function cm(){clearTimeout(P.t);$('#modal').classList.remove('on');$('#modal').innerHTML='';if(!D.user)nameM()}
+function nameM(){M('<h3>مرحبًا 👋</h3><p>اكتب اسمك — سيُسجَّل مع كل سحب من المخزون.</p><input id=nm placeholder="الاسم"><div class=row><button class=b onclick="D.user=$(\'#nm\').value.trim();if(D.user){save();cm()}">ابدأ</button></div>')}
+
+/* التنبيهات */
+function alerts(){const a=[];D.ing.forEach(x=>{const d=left(x.e);
+ if(d<0)a.push({l:'er',i:x.id,t:`${x.n}: منتهية الصلاحية منذ ${-d} يوم`});
+ else if(d<=3)a.push({l:'wa',i:x.id,t:`${x.n}: تنتهي الصلاحية ${d?'بعد '+d+' يوم':'اليوم'}`});
+ if(x.q<=0)a.push({l:'er',i:x.id,t:`${x.n}: نفد المخزون`});
+ else if(x.q<=x.m)a.push({l:'wa',i:x.id,t:`${x.n}: مخزون منخفض (${fmt(x.q)} ${U[x.u]})`})});
+ return a.sort((a,b)=>(a.l=='er'?0:1)-(b.l=='er'?0:1))}
+function ntf(){const a=alerts();if(!('Notification' in window)||Notification.permission!='granted'||!a.length||Date.now()-(D.nt||0)<216e5)return;D.nt=Date.now();save();
+ navigator.serviceWorker?.ready.then(r=>r.showNotification('RestoKit: '+a.length+' تنبيه',{body:a[0].t})).catch(()=>{})}
+
+/* المخزون */
+const stock=()=>`<div class=row><button class=b onclick="ingForm()">＋ مادة خام</button><button class="b o" onclick="printQR()">🖨 طباعة كل الـ QR</button></div>`+(D.ing.map(x=>{const d=left(x.e),low=x.q<=x.m;
+ return `<div class=c onclick="ingM('${x.id}')"><div class=row><b>${esc(x.n)}</b><span class=sp></span><span class="t ${low?'wa':''}">${fmt(x.q)} ${U[x.u]}</span></div><small class="${d<0?'er':d<=3?'wa':'mu'}">${x.e?'الصلاحية: '+x.e:'بدون تاريخ صلاحية'}</small></div>`}).join('')||'<p class=mu>أضف أول مادة خام لتحصل على QR خاص بها.</p>');
+function ingM(id){const x=ing(id);if(!x)return;M(`<h3>${esc(x.n)}</h3><div class=qr>${qr('RK:'+x.id)}</div><p class=tc>المتوفر: <b>${fmt(x.q)} ${U[x.u]}</b> · الحد الأدنى ${fmt(x.m)}<br>الصلاحية: ${x.e||'—'}</p><div class=row><button class=b onclick="moveM('${id}',-1)">➖ سحب</button><button class=b onclick="moveM('${id}',1)">➕ إدخال</button></div><div class=row><button class="b o" onclick="printQR('${id}')">🖨 طباعة QR</button><button class="b o" onclick="ingForm('${id}')">تعديل</button><button class="b o" onclick="delIng('${id}')">حذف</button></div>`)}
+function ingForm(id){const x=id?ing(id):{n:'',u:'kg',q:'',m:'',e:''};M(`<h3>${id?'تعديل المادة':'مادة خام جديدة'}</h3><label>الاسم<input id=fn value="${esc(x.n)}"></label><label>الوحدة<select id=fu>${Object.entries(U).map(([k,v])=>`<option value=${k} ${k==x.u?'selected':''}>${v}</option>`).join('')}</select></label><label>الكمية الحالية<input id=fq type=number step=any inputmode=decimal value="${x.q}"></label><label>حد التنبيه (أقل كمية)<input id=fm type=number step=any value="${x.m}"></label><label>تاريخ انتهاء الصلاحية<input id=fe type=date value="${x.e||''}"></label><div class=row><button class=b onclick="saveIng('${id||''}')">حفظ</button><button class="b o" onclick="cm()">إلغاء</button></div>`)}
+function saveIng(id){const n=$('#fn').value.trim();if(!n)return T('اكتب اسم المادة');const o={id:id||uid(),n,u:$('#fu').value,q:+$('#fq').value||0,m:+$('#fm').value||0,e:$('#fe').value};
+ if(id){const x=ing(id),dq=o.q-x.q;if(dq)D.log.unshift({t:Date.now(),u:D.user,n:n+' (تعديل يدوي)',d:dq,un:o.u});Object.assign(x,o)}else D.ing.push(o);
+ save();cm();R();if(!id)ingM(o.id)}
+function delIng(id){if(confirm('حذف هذه المادة؟')){D.ing=D.ing.filter(x=>x.id!=id);save();cm();R()}}
+function printQR(id){const l=id?[ing(id)]:D.ing;$('#pr').innerHTML=l.map(x=>`<div class=lb>${qr('RK:'+x.id)}<b>${esc(x.n)}</b><div>${U[x.u]}</div></div>`).join('');window.print()}
+
+/* السحب / الإدخال مع تسجيل الاسم */
+function moveM(id,d){const x=ing(id);M(`<h3>${d<0?'سحب من المخزون':'إدخال للمخزون'}: ${esc(x.n)}</h3><label>الاسم<input id=nm value="${esc(D.user)}"></label><label>الكمية (${U[x.u]})<input id=mq type=number step=any min=0 inputmode=decimal></label><small class=mu>المتوفر: ${fmt(x.q)} ${U[x.u]}</small><div class=row><button class=b onclick="doMove('${id}',${d})">تأكيد</button><button class="b o" onclick="cm()">إلغاء</button></div>`);setTimeout(()=>$('#mq')?.focus(),50)}
+function doMove(id,d){const x=ing(id),q=+$('#mq').value,u=$('#nm').value.trim();if(!u)return T('اكتب اسمك');if(!(q>0))return T('أدخل كمية صحيحة');if(d<0&&q>x.q)return T('الكمية أكبر من المتوفر');
+ D.user=u;x.q=+(x.q+d*q).toFixed(3);D.log.unshift({t:Date.now(),u,n:x.n,d:d*q,un:x.u});D.log.length=Math.min(D.log.length,300);save();cm();R();T('تم التسجيل ✔')}
+const scan=()=>`<div class=c><video id=vid playsinline muted hidden></video><button class=b onclick=startScan()>📷 فتح الكاميرا وسكان QR</button><label>أو اختر المادة يدويًا<select onchange="if(this.value)moveM(this.value,-1)"><option value="">—</option>${D.ing.map(x=>`<option value=${x.id}>${esc(x.n)}</option>`).join('')}</select></label></div><h3>سجل الحركة</h3>`+(D.log.slice(0,40).map(l=>`<div class=c><div class=row><b>${esc(l.n)}</b><span class=sp></span><span class="t ${l.d<0?'er':'ok'}">${l.d>0?'+':''}${fmt(l.d)} ${U[l.un]}</span></div><small class=mu>${esc(l.u)} · ${when(l.t)}</small></div>`).join('')||'<p class=mu>لا توجد حركات بعد.</p>');
+let bd=null;try{bd=new BarcodeDetector({formats:['qr_code']})}catch(e){}
+const cv=document.createElement('canvas');
+async function startScan(){const v=$('#vid');try{S=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}});v.hidden=false;v.srcObject=S;await v.play();lp()}catch(e){T('تعذّر فتح الكاميرا — اختر المادة يدويًا')}}
+function stopScan(){S&&S.getTracks().forEach(t=>t.stop());S=null}
+async function lp(){if(!S)return;const v=$('#vid');let t=null;try{if(bd){const r=await bd.detect(v);if(r[0])t=r[0].rawValue}else if(window.jsQR&&v.videoWidth){cv.width=v.videoWidth;cv.height=v.videoHeight;const g=cv.getContext('2d');g.drawImage(v,0,0);const i=g.getImageData(0,0,cv.width,cv.height),r=jsQR(i.data,i.width,i.height);if(r)t=r.data}}catch(e){}
+ if(t&&t.startsWith('RK:')&&ing(t.slice(3))){stopScan();navigator.vibrate?.(80);return moveM(t.slice(3),-1)}requestAnimationFrame(lp)}
+
+/* الوصفات (Fiche technique) */
+const recs=()=>`<button class=b onclick="recForm()">＋ وصفة جديدة</button>`+D.rec.map(r=>`<div class=c onclick="recM('${r.id}')"><b>${esc(r.n)}</b><br><small class=mu>${r.p} حصص · ${r.it.length} مكوّنات · ${r.st.length} خطوات</small></div>`).join('');
+function recM(id,n){const r=rec(id);n=n||r.p;const k=n/r.p;let ok=true;
+ const rows=r.it.map(o=>{const x=ing(o.i);if(!x)return'';const need=o.q*k,has=x.q>=need;ok=ok&&has;return `<li class="${has?'':'er'}">${has?'✔':'✖'} ${esc(x.n)} — ${fmt(need)} ${U[x.u]}</li>`}).join('');
+ M(`<h3>${esc(r.n)}</h3><div class="row cen"><button class=s onclick="recM('${id}',${Math.max(1,n-1)})">−</button><b>${n} حصص</b><button class=s onclick="recM('${id}',${n+1})">+</button></div><ul>${rows}</ul><div class=row><button class=b onclick="play('${id}')">▶ عرض متحرك</button><button class=b ${ok?'':'disabled'} onclick="cook('${id}',${n})">🍳 تحضير وخصم</button></div><div class=row><button class="b o" onclick="recForm('${id}')">تعديل</button><button class="b o" onclick="cm()">إغلاق</button></div>`)}
+function cook(id,n){const r=rec(id),k=n/r.p;r.it.forEach(o=>{const x=ing(o.i);if(!x)return;const q=o.q*k;x.q=+(x.q-q).toFixed(3);D.log.unshift({t:Date.now(),u:D.user,n:`${x.n} (${r.n} ×${n})`,d:-q,un:x.u})});save();cm();R();T('تم خصم المكوّنات ✔')}
+const IC=[[/قطع|اقطع|فرم/,'🔪'],[/اخلط|خلط|اعجن|اخفق/,'🥣'],[/اقلي|قلي|سخن|حمّر/,'🍳'],[/اغلي|اسلق|اطبخ/,'🍲'],[/فرن|اشوي/,'🔥'],[/ملح|توابل/,'🧂'],[/قدّم|زيّن/,'🍽️'],[/اترك|يرتاح|برّد|ثلاجة/,'⏳']];
+const icon=t=>(IC.find(a=>a[0].test(t))||[0,'👨‍🍳'])[1];
+function play(id,i,go){clearTimeout(P.t);const r=rec(id);i=i||0;P={id,i,go:!!go};const s=r.st[i],last=i==r.st.length-1;
+ M(`<div class=dots>${r.st.map((_,j)=>`<i class="${j<i?'dn':j==i?'cu':''}"></i>`).join('')}</div><div class=big>${icon(s.t)}</div><h3 class=sl>${i+1}. ${esc(s.t)}</h3>${s.m?`<p class="tc mu">⏱ ${s.m} دقيقة</p>`:''}<div class=pb><i style="animation-play-state:${go?'running':'paused'}"></i></div><div class="row cen"><button class=s ${i?'':'disabled'} onclick="play('${id}',${i-1},${go?1:0})">⏮</button><button class=b onclick="play('${id}',${i},${go?0:1})">${go?'⏸':'▶'}</button><button class=s ${last?'disabled':''} onclick="play('${id}',${i+1},${go?1:0})">⏭</button></div><div class=row><button class="b o" onclick="cm()">إغلاق</button></div>`);
+ if(go)P.t=setTimeout(()=>last?play(id,i,0):play(id,i+1,1),6000)}
+const rowH=o=>`<div class="row ir"><select>${D.ing.map(x=>`<option value=${x.id} ${x.id==o.i?'selected':''}>${esc(x.n)} (${U[x.u]})</option>`).join('')}</select><input type=number step=any min=0 inputmode=decimal value="${o.q??''}" placeholder="الكمية"></div>`;
+function recForm(id){const r=id?rec(id):{n:'',p:4,it:[],st:[]};M(`<h3>${id?'تعديل الوصفة':'وصفة جديدة'}</h3><label>الاسم<input id=rn value="${esc(r.n)}"></label><label>عدد الحصص التي تكفيها الكميات<input id=rp type=number min=1 value=${r.p}></label><b>المكوّنات</b><div id=rr>${r.it.map(rowH).join('')}</div><button class=s onclick="$('#rr').insertAdjacentHTML('beforeend',rowH({}))">＋ مكوّن</button><label>الخطوات — سطر لكل خطوة، ويمكن إضافة |الدقائق<textarea id=rs rows=6>${esc(r.st.map(s=>s.t+(s.m?'|'+s.m:'')).join('\n'))}</textarea></label><div class=row><button class=b onclick="saveRec('${id||''}')">حفظ</button><button class="b o" onclick="cm()">إلغاء</button></div>`)}
+function saveRec(id){const n=$('#rn').value.trim();if(!n)return T('اكتب اسم الوصفة');
+ const o={id:id||uid(),n,p:Math.max(1,+$('#rp').value||1),it:[...document.querySelectorAll('.ir')].map(e=>({i:e.querySelector('select').value,q:+e.querySelector('input').value})).filter(a=>a.q>0),st:$('#rs').value.split('\n').map(l=>l.trim()).filter(Boolean).map(l=>{const[t,m]=l.split('|');return{t:t.trim(),m:+m||0}})};
+ if(id)D.rec[D.rec.findIndex(r=>r.id==id)]=o;else D.rec.push(o);save();cm();R()}
+
+/* التنبيهات */
+const alr=()=>{const a=alerts();return(('Notification' in window&&Notification.permission!='granted')?`<button class="b o" onclick="Notification.requestPermission().then(R)">🔔 تفعيل إشعارات الهاتف</button>`:'')+(a.map(x=>`<div class="c al ${x.l}" onclick="ingM('${x.i}')">${x.l=='er'?'🔴':'🟠'} ${esc(x.t)}</div>`).join('')||'<p class=ok>✅ لا توجد تنبيهات حاليًا</p>')};
+
+/* الطوارئ والتذاكر */
+const ST=['مفتوحة','قيد المعالجة','مغلقة'],PR=['','عادية','مهمة','عاجلة'];
+function emg(){if(!D.phone){T('سجّل رقم الإدارة في الإعدادات أسفل الصفحة');return false}D.tk.unshift({id:uid(),t:Date.now(),u:D.user,x:'🚨 حالة طارئة — اتصال بالإدارة',p:3,s:0});save();setTimeout(R,600);return true}
+function addTk(){const x=$('#tt').value.trim();if(!x)return T('اكتب المشكلة');D.tk.unshift({id:uid(),t:Date.now(),u:D.user,x,p:+$('#tp').value,s:0});save();R();T('تم إرسال التذكرة ✔')}
+function nx(id){const k=D.tk.find(k=>k.id==id);k.s=(k.s+1)%3;save();R()}
+function setS(){D.user=$('#sn').value.trim()||D.user;D.phone=$('#sph').value.trim();save();R();T('تم الحفظ ✔')}
+const sos=()=>`<a class=sos href="${D.phone?'tel:'+esc(D.phone):'#'}" onclick="return emg()">📞 اتصال طارئ بالإدارة</a><div class=c><b>تذكرة جديدة</b><label>المشكلة<input id=tt placeholder="مثال: الثلاجة 2 متوقفة"></label><div class=row><select id=tp style="flex:1"><option value=1>عادية</option><option value=2>مهمة</option><option value=3>عاجلة</option></select><button class=b onclick=addTk()>إرسال</button></div></div>`
+ +D.tk.map(k=>`<div class="c ${k.s==2?'dn':''}"><div class=row><b>${esc(k.x)}</b><span class=sp></span><span class="t ${k.p==3?'er':k.p==2?'wa':''}">${PR[k.p]}</span></div><small class=mu>${esc(k.u)} · ${when(k.t)}</small><div class=row><button class=s onclick="nx('${k.id}')">${ST[k.s]} ⟲</button></div></div>`).join('')
+ +`<div class=c><b>الإعدادات</b><label>اسمك<input id=sn value="${esc(D.user)}"></label><label>رقم هاتف الإدارة<input id=sph type=tel value="${esc(D.phone)}" placeholder="+216..."></label><button class=b onclick=setS()>حفظ</button></div>`;
+
+const TT={stock:'المخزون',scan:'سحب بالسكان',recs:'الوصفات',alr:'التنبيهات',sos:'الطوارئ والتذاكر'},NV=[['stock','📦','المخزون'],['scan','📷','سكان'],['recs','📖','وصفات'],['alr','🔔','تنبيهات'],['sos','🚨','طوارئ']];
+function go(k){stopScan();tab=k;R();scrollTo(0,0)}
+function R(){const A=alerts(),v={stock,scan,recs,alr,sos}[tab]();$('#app').innerHTML=`<h2>${TT[tab]}</h2>`+v;
+ $('#nav').innerHTML=NV.map(([k,i,l])=>`<button class="${k==tab?'on':''}" onclick="go('${k}')">${i}<small>${l}</small>${k=='alr'&&A.length?`<em>${A.length}</em>`:''}</button>`).join('')}
+R();ntf();if(!D.user)nameM();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body>
+</html>
