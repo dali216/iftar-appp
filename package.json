@@ -1,0 +1,13 @@
+{
+  "name": "restokit",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "node -e \"const f=require('fs');f.rmSync('www',{recursive:true,force:true});f.mkdirSync('www');['index.html','sw.js','manifest.webmanifest','icon.svg'].forEach(x=>f.copyFileSync(x,'www/'+x))\""
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.0.0",
+    "@capacitor/cli": "^6.0.0",
+    "@capacitor/core": "^6.0.0"
+  }
+}
